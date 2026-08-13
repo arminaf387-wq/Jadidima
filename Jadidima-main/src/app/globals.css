@@ -1,0 +1,418 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+   فونت‌های self-hosted (بدون هیچ وابستگی زمان build/runtime به گوگل‌فونت):
+   - Vazirmatn: فونت فارسی/عربی، وریبل، تمام وزن‌ها در یک فایل.
+   - Sora: فونت لاتین برای برندینگ/اعداد، وریبل.
+   فایل‌های .woff2 واقعی در public/fonts/ قرار دارند و در Static Export هم
+   بدون مشکل سرو می‌شوند (چون basePath به‌صورت خودکار برای فایل‌هایی که از
+   طریق next/font لود می‌شدند اعمال نمی‌شد، این‌ها را با مسیر کامل /draft/
+   ارجاع می‌دهیم تا زیر basePath درست کار کنند).
+   ============================================================================ */
+@font-face {
+  font-family: "Vazirmatn";
+  src:
+    url("/draft/fonts/Vazirmatn-Variable.woff2") format("woff2 supports variations"),
+    url("/draft/fonts/Vazirmatn-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src:
+    url("/draft/fonts/Sora-Variable.woff2") format("woff2 supports variations"),
+    url("/draft/fonts/Sora-Variable.woff2") format("woff2-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================================
+   پالت رنگی: مشکی عمیق + فیروزه‌ای زنده (رنگ ثابت برند) + لمسی از بنفش/آبی.
+   تیم The Hidden King = نارنجی، تیم Archmother = آبی یخی.
+   نکته: بک‌گراند کمی به سمت سرد متمایل است اما با یک تعادل ظریف (نه کاملاً سرد
+   و یخ‌زده، نه گرم) — یک ذره گرمای بسیار کم‌رنگ به کمکِ هاله‌های اتمسفر اضافه
+   شده تا حس دلچسب‌تری بدهد بدون آنکه از حس نوآر/آرت‌دکوی ددلاک خارج شود.
+   فونت فارسی: Vazirmatn — فونت انگلیسی/برندینگ و اعداد: Sora
+   ============================================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-team-king: var(--team-king);
+  --color-team-mother: var(--team-mother);
+
+  /* فارسی: Vazirmatn — انگلیسی/برندینگ و اعداد: Sora (هر دو به‌صورت self-hosted
+     از طریق @font-face با فایل‌های محلی .woff2 لود می‌شوند؛ بدون next/font
+     و بدون هیچ وابستگی زمان build/runtime به گوگل‌فونت) */
+  --font-sans: "Vazirmatn", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* پس‌زمینه‌ی مشکیِ عمیق؛ هیو کمی کاهش‌یافته نسبت به نسخه‌ی قبل تا تعادل
+     بهتری بین سرد بودن (حفظ حس نوآر) و دلچسب بودن ایجاد شود. */
+  --background: oklch(0.135 0.017 250);
+  --foreground: oklch(0.96 0.006 220);
+
+  --card: oklch(0.215 0.023 242);
+  --card-foreground: oklch(0.96 0.006 220);
+
+  --popover: oklch(0.185 0.02 246);
+  --popover-foreground: oklch(0.96 0.006 220);
+
+  /* فیروزه‌ای اصلی — رنگ ثابت برند و گلوی کارت‌های هیرو */
+  --primary: oklch(0.79 0.14 194);
+  --primary-foreground: oklch(0.14 0.02 250);
+
+  --secondary: oklch(0.28 0.035 258);
+  --secondary-foreground: oklch(0.92 0.01 220);
+
+  --muted: oklch(0.24 0.022 250);
+  --muted-foreground: oklch(0.7 0.02 225);
+
+  --accent: oklch(0.33 0.06 215);
+  --accent-foreground: oklch(0.95 0.01 200);
+
+  /* لمسی از بنفش مدرن — فقط برای هاله‌های پس‌زمینه و جزئیات گرادیانتی */
+  --accent-2: oklch(0.63 0.18 300);
+  /* هاله‌ی گرم بسیار کم‌رنگ برای تعادل دمای رنگی پس‌زمینه (نور چراغ خیابانی) */
+  --accent-warm: oklch(0.72 0.11 55);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.97 0.01 20);
+
+  --border: oklch(0.36 0.03 245 / 55%);
+  --input: oklch(0.3 0.03 245 / 60%);
+  --ring: oklch(0.79 0.14 194);
+
+  --team-king: oklch(0.74 0.16 55);
+  --team-mother: oklch(0.76 0.13 232);
+
+  --radius: 0.65rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /*
+    رفع باگ اصلیِ بک‌گراند:
+    قبلاً html و body هر دو بک‌گراند solid داشتند (@apply bg-background) و
+    چون Atmosphere با z-index: -10 پشتِ همین لایه‌های solid قرار می‌گرفت،
+    تصویر پس‌زمینه هیچ‌وقت دیده نمی‌شد. راه‌حل: html/body کاملاً شفاف
+    می‌مانند و تنها کامپوننت Atmosphere (با یک لایه‌ی fallback تیره‌ی خودش)
+    مسئول رنگ/تصویر پس‌زمینه است.
+  */
+  html {
+    background: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-foreground font-sans;
+    background: transparent;
+    font-feature-settings: "ss01", "cv01";
+  }
+}
+
+/* ============================================================================
+   ابزارهای ظاهری سفارشی
+   ============================================================================ */
+@layer utilities {
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+
+  /*
+    افکت شیشه‌ای مدرن (glassmorphism) — نه کاملاً شفاف، نه کاملاً مات.
+    نسبت به نسخه‌ی قبل کمی شیشه‌ای‌تر شده (بلور و شفافیت اندکی بیشتر) تا حس
+    بهتری بدهد، بدون آنکه خوانایی محتوا افت کند.
+  */
+  .glass {
+    background:
+      linear-gradient(160deg, rgba(6, 10, 14, 0.46), rgba(6, 10, 14, 0.24)),
+      color-mix(in oklch, var(--card) 34%, transparent);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid color-mix(in oklch, var(--foreground) 7%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklch, white 5%, transparent),
+      0 10px 30px -14px rgba(0, 0, 0, 0.65);
+  }
+  .glass-strong {
+    background:
+      linear-gradient(160deg, rgba(4, 7, 10, 0.64), rgba(4, 7, 10, 0.38)),
+      color-mix(in oklch, var(--card) 41%, transparent);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid color-mix(in oklch, var(--foreground) 9%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklch, white 6%, transparent),
+      0 20px 50px -20px rgba(0, 0, 0, 0.75);
+  }
+  .glow-primary {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--primary) 45%, transparent),
+      0 0 24px -6px color-mix(in oklch, var(--primary) 55%, transparent);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+  .thin-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--primary) 35%, transparent);
+    border-radius: 999px;
+  }
+  .thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* استایل دکمه‌های اصلی (بدون گلو، فقط hover shadow ملایم) */
+  .glow-btn {
+    transition: box-shadow 0.25s ease, filter 0.25s ease, transform 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glow-btn:hover {
+      box-shadow: 0 4px 18px -2px color-mix(in oklch, var(--primary) 45%, transparent);
+      transform: translateY(-1px);
+    }
+  }
+  .glow-btn:active {
+    transform: translateY(0);
+  }
+
+  /*
+    کارایی و نرمیِ هاور کارت هیرو (رفع لگ):
+    فقط transform (GPU-friendly) روی خودِ کارت انیمیت می‌شود. مدت‌زمان کمی
+    بیشتر (۳۲۰ میلی‌ثانیه) و easing نرم‌تر باعث می‌شود بلند شدنِ کارت به‌جای
+    این‌که «پرشی/ناگهانی» به‌نظر برسد، سیال و روان حس شود. contain باعث
+    می‌شود مرورگر محدوده‌ی ری‌کامپوزیت را کوچک نگه دارد (بدون افت فریم روی
+    گریدهای بزرگ). افکت هاور فقط روی دستگاه‌هایی با ماوس واقعی فعال می‌شود؛
+    روی لمسی به‌جای هاور، فقط یک فیدبک لمسی سبک (اسکیل) در :active است.
+  */
+  .hero-card {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    transform: translateZ(0);
+    contain: layout paint;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-card.hero-interactive:hover {
+      transform: translateY(-6px) translateZ(0);
+    }
+  }
+  .hero-card.hero-interactive:active {
+    transform: translateY(-1px) scale(0.98) translateZ(0);
+    transition-duration: 0.12s;
+  }
+
+  .hero-card-image {
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-card.hero-interactive:hover .hero-card-image {
+      transform: scale(1.06);
+    }
+  }
+
+  .hero-card-glow {
+    transition: opacity 0.3s ease-out;
+    will-change: opacity;
+    transform: translateZ(0);
+    opacity: 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-card.hero-interactive:hover .hero-card-glow {
+      opacity: 1;
+    }
+  }
+
+  .hero-card-overlay {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-card.hero-interactive:hover .hero-card-overlay {
+      opacity: 1;
+    }
+  }
+
+  /* سایه + بلندشدن نرم برای اسلات‌های تیم (کمی شیشه‌ای‌تر و نرم‌تر از قبل) */
+  .roster-row {
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .roster-row:hover {
+      transform: translateY(-3px) translateZ(0);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
+    }
+  }
+}
+
+@keyframes hero-pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-hero-pop {
+  animation: hero-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 40%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--primary) 0%, transparent); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+/* ============================================================================
+   پس‌زمینه‌ی زنده: شهر آرت‌دکو/نوآر ماوراءالطبیعه (الهام از فضای ددلاک) +
+   گرادیانت متحرک ملایم + مه + نور چراغ خیابانی + پارتیکل‌های خیلی سبک.
+   همه‌ی انیمیشن‌های زیر فقط transform/opacity را تغییر می‌دهند تا روی GPU
+   کامپوزیت شوند و فریم‌ریت بالا (60fps+) حفظ شود.
+   ============================================================================ */
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate(-8%, -6%) scale(1); opacity: 0.55; }
+  50% { transform: translate(10%, 8%) scale(1.15); opacity: 0.8; }
+}
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate(6%, 10%) scale(1.05); opacity: 0.5; }
+  50% { transform: translate(-12%, -8%) scale(0.9); opacity: 0.75; }
+}
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); opacity: 0.4; }
+  50% { transform: translate(-6%, 6%) scale(1.1); opacity: 0.65; }
+}
+.animate-aurora-1 { animation: aurora-drift-1 22s ease-in-out infinite; will-change: transform, opacity; }
+.animate-aurora-2 { animation: aurora-drift-2 26s ease-in-out infinite; will-change: transform, opacity; }
+.animate-aurora-3 { animation: aurora-drift-3 30s ease-in-out infinite; will-change: transform, opacity; }
+
+/* لایه‌ای که خیلی جزئی با موس حرکت می‌کند (پارالاکس ظریف) */
+.atmosphere-parallax {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
+}
+.animate-particle {
+  animation-name: particle-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* الگوی هندسی آرت‌دکو: چوینگ/سان‌برست تکرارشونده، خیلی ظریف */
+.deco-pattern {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in oklch, var(--primary) 60%, transparent) 0px,
+      color-mix(in oklch, var(--primary) 60%, transparent) 1px,
+      transparent 1px,
+      transparent 64px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 0px,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 80%);
+}
+
+/* مه‌ی متحرک ملایم که به آرامی چپ‌وراست می‌رود */
+@keyframes fog-drift-1 {
+  0% { transform: translateX(-6%) translateY(0); opacity: 0.35; }
+  50% { transform: translateX(6%) translateY(-2%); opacity: 0.6; }
+  100% { transform: translateX(-6%) translateY(0); opacity: 0.35; }
+}
+@keyframes fog-drift-2 {
+  0% { transform: translateX(8%) translateY(0); opacity: 0.3; }
+  50% { transform: translateX(-8%) translateY(2%); opacity: 0.55; }
+  100% { transform: translateX(8%) translateY(0); opacity: 0.3; }
+}
+.animate-fog-1 { animation: fog-drift-1 28s ease-in-out infinite; will-change: transform, opacity; }
+.animate-fog-2 { animation: fog-drift-2 34s ease-in-out infinite; will-change: transform, opacity; }
+
+/* نور چراغ خیابانی، فلیکر خیلی ملایم و آهسته */
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 0.7; }
+  45% { opacity: 1; }
+  47% { opacity: 0.65; }
+  50% { opacity: 0.95; }
+  75% { opacity: 0.8; }
+}
+@keyframes lamp-flicker-slow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+.animate-lamp-flicker { animation: lamp-flicker 7s ease-in-out infinite; will-change: opacity; }
+.animate-lamp-flicker-slow { animation: lamp-flicker-slow 11s ease-in-out infinite; will-change: opacity; }
+
+/* ============================================================================
+   اپتیمایز موبایل: روی صفحه‌های کوچک، بلور سنگین (backdrop-filter) و شعاع
+   بلورهای بزرگ پس‌زمینه هزینه‌ی GPU/باتری بیشتری دارند؛ این مقادیر را روی
+   موبایل کاهش می‌دهیم تا هم اسکرول/انیمیشن نرم بماند و هم باتری کمتر مصرف شود.
+   ============================================================================ */
+@media (max-width: 767px) {
+  .glass {
+    backdrop-filter: blur(11px) saturate(140%);
+    -webkit-backdrop-filter: blur(11px) saturate(140%);
+  }
+  .glass-strong {
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+  }
+}
+
+/* احترام به تنظیمات کاهش حرکت سیستم‌عامل کاربر */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

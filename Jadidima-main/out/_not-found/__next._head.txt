@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[97367,["/draft/_next/static/chunks/0dbhjjzl8qfwv.js"],"ViewportBoundary"]
+3:I[97367,["/draft/_next/static/chunks/0dbhjjzl8qfwv.js"],"MetadataBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Deadbug | سیستم درفت ددلاک"}],["$","meta","1",{"name":"description","content":"سیستم درفت ددلاک — لابی بساز، تیم‌ها را با پیک و بن حرفه‌ای بچین."}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"UNVmkKJ254_P2Yv94e8d9"}
